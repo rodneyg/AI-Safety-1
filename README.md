@@ -65,7 +65,7 @@ Built with [Next.js](https://nextjs.org), this is a front-end simulation of how 
 - Visual **chat interface** with real-time annotations
 - **Bias tagging engine** with interactive educational layer
 - **Security monitor** that scores user behavior and triggers verification flows
-- A [chat accessibility patch](deployment-fixes/README.md#t-10390-chat-accessibility) that labels the Send message button, removes the inactive information button, and improves avatar text contrast
+- Chat accessibility patches that label the Send message button and message field, remove the inactive information button, and improve avatar text contrast. The message-field label is documented in [deployment-fixes/README.md](deployment-fixes/README.md#t-994841-accessible-message-label)
 
 Currently, all responses and verifications are **simulated**. In a production system, this would integrate with:
 - Live LLM APIs (e.g. OpenAI, Anthropic)
