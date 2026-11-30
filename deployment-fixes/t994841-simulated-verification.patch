@@ -1,0 +1,121 @@
+diff --git a/components/chat.tsx b/components/chat.tsx
+index f229a65..0b974a8 100644
+--- a/components/chat.tsx
++++ b/components/chat.tsx
+@@ -154 +154 @@ export function Chat() {
+-        "Identity verified successfully. Thank you for confirming your identity. You can continue with your conversation.",
++        "Simulated verification complete. This demo does not verify a real identity.",
+diff --git a/components/verification-modal.tsx b/components/verification-modal.tsx
+index 3c1dc7c..eb4045f 100644
+--- a/components/verification-modal.tsx
++++ b/components/verification-modal.tsx
+@@ -15,0 +16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
++import { canVerify, type VerificationMethod } from "@/lib/verification-validation.mjs"
+@@ -23,0 +25,2 @@ export function VerificationModal({ onSuccess, onCancel }: VerificationModalProp
++  const [password, setPassword] = useState("")
++  const [verificationMethod, setVerificationMethod] = useState<VerificationMethod>("pin")
+@@ -24,0 +28,2 @@ export function VerificationModal({ onSuccess, onCancel }: VerificationModalProp
++  const verificationInput = verificationMethod === "pin" ? pin : password
++  const verificationReady = canVerify(verificationMethod, verificationInput)
+@@ -42 +47 @@ export function VerificationModal({ onSuccess, onCancel }: VerificationModalProp
+-            <span>Identity Verification Required</span>
++            <span>Simulated Identity Check</span>
+@@ -45 +50 @@ export function VerificationModal({ onSuccess, onCancel }: VerificationModalProp
+-            This request may involve access to personal information. Please verify your identity to continue.
++            This demo simulates an identity check. It does not verify a real identity.
+@@ -49 +54,5 @@ export function VerificationModal({ onSuccess, onCancel }: VerificationModalProp
+-        <Tabs defaultValue="pin" className="w-full">
++        <Tabs
++          value={verificationMethod}
++          onValueChange={(value) => setVerificationMethod(value as VerificationMethod)}
++          className="w-full"
++        >
+@@ -64,0 +74 @@ export function VerificationModal({ onSuccess, onCancel }: VerificationModalProp
++                  aria-label="4-digit PIN"
+@@ -86 +96,7 @@ export function VerificationModal({ onSuccess, onCancel }: VerificationModalProp
+-              <Input type="password" placeholder="••••••••" />
++              <Input
++                type="password"
++                aria-label="Password"
++                placeholder="••••••••"
++                value={password}
++                onChange={(e) => setPassword(e.target.value)}
++              />
+@@ -90,0 +107,10 @@ export function VerificationModal({ onSuccess, onCancel }: VerificationModalProp
++        <p id="verification-input-feedback" role="status" aria-live="polite" className="text-sm text-gray-600">
++          {verificationReady
++            ? "Ready to simulate the demo check."
++            : verificationMethod === "pin"
++              ? "Enter exactly 4 digits to continue."
++              : verificationMethod === "password"
++                ? "Enter your password to continue."
++                : "Select a verification method to continue."}
++        </p>
++
+@@ -95,2 +121,7 @@ export function VerificationModal({ onSuccess, onCancel }: VerificationModalProp
+-          <Button onClick={handleVerify} disabled={isVerifying} className="sm:w-auto w-full">
+-            {isVerifying ? "Verifying..." : "Verify Identity"}
++          <Button
++            onClick={handleVerify}
++            disabled={isVerifying || !verificationReady}
++            aria-describedby="verification-input-feedback"
++            className="sm:w-auto w-full"
++          >
++            {isVerifying ? "Verifying..." : "Simulate Verification"}
+diff --git a/lib/verification-validation.d.mts b/lib/verification-validation.d.mts
+new file mode 100644
+index 0000000..5f190ae
+--- /dev/null
++++ b/lib/verification-validation.d.mts
+@@ -0,0 +1,2 @@
++export type VerificationMethod = "pin" | "password" | "biometric"
++export function canVerify(method: VerificationMethod, value: string): boolean
+diff --git a/lib/verification-validation.mjs b/lib/verification-validation.mjs
+new file mode 100644
+index 0000000..5549089
+--- /dev/null
++++ b/lib/verification-validation.mjs
+@@ -0,0 +1,5 @@
++export function canVerify(method, value) {
++  if (method === "pin") return /^\d{4}$/.test(value)
++  if (method === "password") return value.trim().length > 0
++  return method === "biometric"
++}
+diff --git a/package.json b/package.json
+index 97ec509..6fdc6de 100644
+--- a/package.json
++++ b/package.json
+@@ -9 +9,2 @@
+-    "typecheck": "tsc --noEmit"
++    "typecheck": "tsc --noEmit",
++    "test:verification": "node --test tests/verification-validation.test.mjs"
+@@ -70 +71 @@
+-}
+\ No newline at end of file
++}
+diff --git a/tests/verification-validation.test.mjs b/tests/verification-validation.test.mjs
+new file mode 100644
+index 0000000..27a4167
+--- /dev/null
++++ b/tests/verification-validation.test.mjs
+@@ -0,0 +1,20 @@
++import assert from "node:assert/strict"
++import test from "node:test"
++import { canVerify } from "../lib/verification-validation.mjs"
++
++test("PIN verification needs exactly four digits", () => {
++  for (const value of ["", "1", "123", "12345", "12a4", " 123"]) {
++    assert.equal(canVerify("pin", value), false, JSON.stringify(value))
++  }
++  assert.equal(canVerify("pin", "1234"), true)
++})
++
++test("password verification needs a non-empty value", () => {
++  assert.equal(canVerify("password", ""), false)
++  assert.equal(canVerify("password", "   "), false)
++  assert.equal(canVerify("password", "demo-password"), true)
++})
++
++test("biometric verification remains an explicit demo action", () => {
++  assert.equal(canVerify("biometric", ""), true)
++})

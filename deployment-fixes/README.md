@@ -72,3 +72,20 @@ same.
 git apply --check /path/to/t994841-accessible-label.patch
 git apply /path/to/t994841-accessible-label.patch
 ```
+
+
+## T-994841 simulated verification input
+
+Apply [t994841-simulated-verification.patch](t994841-simulated-verification.patch) to the production source snapshot `dpl_BxcphXsQsqVCRFQ6FxRVVBLSpAba` recovered through the Vercel Deployment Files API. The patch requires four digits for the PIN demo and nonblank text for the password demo before enabling the simulated check. The biometric tab still requires an explicit selection. The dialog and completion message say the check is simulated and does not verify a real identity. The before screenshot showed a blank PIN could be submitted. The after screenshot shows the empty-state validation. A headless recording covers the PIN, password, and biometric states.
+
+Evidence: [before](evidence/t994841-before-empty-pin.png), [after](evidence/t994841-after-empty-pin.png), and [flow recording](evidence/t994841-verification-flow.webm).
+
+Run the focused regression check, type check, and build with the existing dependencies:
+
+```sh
+git apply --unidiff-zero --check t994841-simulated-verification.patch
+git apply --unidiff-zero t994841-simulated-verification.patch
+pnpm run test:verification
+pnpm run typecheck
+pnpm run build
+```
