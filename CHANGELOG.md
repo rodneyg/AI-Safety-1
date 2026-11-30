@@ -5,7 +5,7 @@ Changes merged into this repository. Deployment patches are applied separately.
 
 ## 2026-11-29
 
-- Added a deployment patch and focused tests so blank or malformed PIN and password inputs cannot complete the simulated identity check. The UI now labels the check as a demo and says it does not verify a real identity.
+- Added a deployment patch and focused tests so blank or malformed PIN and password inputs cannot complete the simulated identity check. The UI now labels the check as a demo and says it does not verify a real identity. [PR #19](https://github.com/rodneyg/AI-Safety-1/pull/19).
 
 ## 2026-11-25
 
