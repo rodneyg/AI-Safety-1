@@ -29,3 +29,7 @@ Changes merged into this repository. Deployment patches are applied separately.
 
 ## 2026-11-27
 - Added a follow-up accessibility patch that names the chat message field for assistive technology. The patch is applied to the deployment source separately.
+
+## 2026-11-29
+
+- Updated the README accessibility summary to include the programmatic name for the chat message field, alongside the Send button label and other chat accessibility improvements. [PR #17](https://github.com/rodneyg/AI-Safety-1/pull/17)
