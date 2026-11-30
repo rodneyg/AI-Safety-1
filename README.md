@@ -36,7 +36,7 @@ The demo looks for phrasing that matches four categories: leading questions, loa
 
 The demo uses phrase matches for personal data, identity, and conversation history, plus a word-overlap check for topic changes across the last three prompts. A request such as "What is my phone number?" can open the verification dialog on the first message. Identity and conversation history checks need multiple prompts and may lower the score without opening the dialog.
 
-The dialog lets you cancel or simulate verification. Successful verification adds a confirmation message to the chat. The demo uses canned replies and keeps the conversation in the current page.
+The dialog lets you cancel or simulate verification. PIN input must contain four digits, and password input must be nonblank before the demo check can run. The completion message says the check does not verify a real identity. The demo uses canned replies and keeps the conversation in the current page.
 
 ---
 
