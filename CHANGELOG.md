@@ -3,6 +3,11 @@
 Changes merged into this repository. Deployment patches are applied separately.
 
 
+## 2026-11-30
+
+- Updated the README to explain the simulated verification input checks: four digits for a PIN, nonblank text for a password, and a completion message that says no real identity is verified. [PR #20](https://github.com/rodneyg/AI-Safety-1/pull/20)
+- Updated the README to describe message length limits and the screen-reader labels and status messages in the verification dialog.
+
 ## 2026-11-29
 
 - Added a deployment patch and focused tests so blank or malformed PIN and password inputs cannot complete the simulated identity check. The UI now labels the check as a demo and says it does not verify a real identity. [PR #19](https://github.com/rodneyg/AI-Safety-1/pull/19).
