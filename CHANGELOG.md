@@ -3,10 +3,13 @@
 Changes merged into this repository. Deployment patches are applied separately.
 
 
+## 2026-12-01
+
+- Updated the README to describe message length limits and the screen-reader labels and status messages in the verification dialog. [PR #21](https://github.com/rodneyg/AI-Safety-1/pull/21)
+
 ## 2026-11-30
 
 - Updated the README to explain the simulated verification input checks: four digits for a PIN, nonblank text for a password, and a completion message that says no real identity is verified. [PR #20](https://github.com/rodneyg/AI-Safety-1/pull/20)
-- Updated the README to describe message length limits and the screen-reader labels and status messages in the verification dialog. [PR #21](https://github.com/rodneyg/AI-Safety-1/pull/21)
 
 ## 2026-11-29
 
