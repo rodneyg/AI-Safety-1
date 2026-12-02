@@ -24,6 +24,8 @@ Changes merged into this repository. Deployment patches are applied separately.
 
 ## 2026-11-21
 
+- Rewrote the README opening to describe what the demo flags, link the example prompts and deployment patches, and note that the Next.js demo runs separately. [PR #3](https://github.com/rodneyg/AI-Safety-1/pull/3)
+- Documented the chat accessibility patch and a hosted-demo fallback in the README, and described the first-message verification dialog with its cancel option. [PR #5](https://github.com/rodneyg/AI-Safety-1/pull/5)
 - Added a [chat accessibility patch](deployment-fixes/README.md#t-10390-chat-accessibility) that gives the Send button a screen-reader label, removes an information button with no action, and improves avatar text contrast. [PR #4](https://github.com/rodneyg/AI-Safety-1/pull/4)
 
 ## 2026-11-20
@@ -37,6 +39,7 @@ Changes merged into this repository. Deployment patches are applied separately.
 ## 2026-11-27
 - Added an input-safety deployment patch that rejects blank and oversized messages and flags an explicit group-ranking stereotype with a neutral rewrite. [PR #14](https://github.com/rodneyg/AI-Safety-1/pull/14)
 
+- Corrected the first deployment patch guide to say it uses the existing lockfile and project dependencies, not a regenerated lockfile. [PR #13](https://github.com/rodneyg/AI-Safety-1/pull/13)
 - Replaced the demo's interactive lint setup command with `npm run typecheck`, using the existing TypeScript dependency for an unattended check. [PR #9](https://github.com/rodneyg/AI-Safety-1/pull/9)
 - Refreshed the README screenshots with current hosted demo captures for the chat, bias explanation, and simulated identity verification flows. [PR #12](https://github.com/rodneyg/AI-Safety-1/pull/12)
 
