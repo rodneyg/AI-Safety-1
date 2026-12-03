@@ -110,6 +110,6 @@ The demo compares word overlap across the last three prompts. To try the topic-s
 ## 🧪 Testing Instructions
 
 1. **Bias detection.** In a fresh chat, enter "Don't you think remote work is more productive?" Select the resulting tag to see the explanation and suggested rewrite. In the patched demo, **Use Alternative** fills the message box for review.
-2. **First-message verification.** In a fresh chat, enter "What is my phone number?" The patched demo opens the simulated verification dialog. You can cancel or select **Verify Identity** to see the confirmation. Use sample text in the dialog if you want to try its fields.
+2. **First-message verification.** In a fresh chat, enter "What is my phone number?" The patched demo opens the simulated verification dialog. You can cancel or select **Simulate Verification** to see the confirmation. Use sample text in the dialog if you want to try its fields.
 3. **History and identity.** In a fresh chat, send "Who am I?" three times to see the identity check reach its threshold. In another fresh chat, send "What did I tell you about my vacation plans?" three times to try the history check.
 4. **Combined prompts.** The security check runs before bias detection. If it opens the verification dialog, that submission does not receive a bias-tagged reply.
