@@ -2,6 +2,10 @@
 
 Changes merged into this repository. Deployment patches are applied separately.
 
+## 2026-12-04
+
+- Fixed the docs check so a README with no local links fails, and added regression tests for empty, missing, and valid links. [PR #26](https://github.com/rodneyg/AI-Safety-1/pull/26)
+
 ## 2026-12-03
 
 - Updated the prompt guide to use the current “Simulate Verification” button label. [PR #24](https://github.com/rodneyg/AI-Safety-1/pull/24)
