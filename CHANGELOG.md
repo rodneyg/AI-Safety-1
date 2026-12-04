@@ -2,6 +2,10 @@
 
 Changes merged into this repository. Deployment patches are applied separately.
 
+## 2026-12-03
+
+- Updated the prompt guide to use the current “Simulate Verification” button label. [PR #24](https://github.com/rodneyg/AI-Safety-1/pull/24)
+
 ## 2026-12-01
 
 - Updated the README to describe message length limits and the screen-reader labels and status messages in the verification dialog. [PR #21](https://github.com/rodneyg/AI-Safety-1/pull/21)
